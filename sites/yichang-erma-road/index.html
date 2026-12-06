@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081b27">
-  <meta name="description" content="从邮政巷夜景进入宜昌二马路历史文化街区，搜索地标、店名和门牌，查看三维机位和实拍对照。">
+  <meta name="description" content="从满意楼街口步行探索宜昌二马路历史文化街区，按地标、店名和门牌查看三维街景与实拍。">
   <title>宜昌二马路历史文化街区</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=2.3">
+  <link rel="stylesheet" href="styles.css?v=3.3">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-  <script defer src="assets/places.js?v=2"></script>
-  <script defer src="main.js?v=2.3"></script>
+  <script defer src="assets/places.js?v=6.8"></script>
+  <script defer src="main.js?v=6.8"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -25,11 +25,13 @@
     <symbol id="icon-fullscreen" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
     <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 4 13 8-13 8V4Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="2.5"/></symbol>
+    <symbol id="icon-walk" viewBox="0 0 24 24"><circle cx="14.1" cy="4" r="1.8"/><path d="m10 20 2.1-6-2-3.7m-5 4.2 3.2-1.9 2.7-6 3.2 1.6 2.2 3.9 3.2 1M12 14l3.9 2.1 1.9 5.1"/></symbol>
   </svg>
 
-  <main class="stage" id="stage" data-mode="model" data-ready="false" data-cover="true" data-panel="open" data-shot="postal-gate-evening">
+  <main class="stage" id="stage" data-mode="model" data-navigation="walk" data-ready="false" data-cover="true" data-panel="closed" data-shot="manyi-wide">
     <div class="canvas-host" id="canvas-host"></div>
-    <img class="poster" id="poster" src="assets/postal-hero.jpg" alt="" fetchpriority="high">
+    <img class="poster" id="poster" alt="" fetchpriority="high">
+    <noscript><img class="poster" src="assets/manyi-entry.webp" alt="满意楼街口"></noscript>
     <div class="veil" aria-hidden="true"></div>
     <p class="load-status" id="load-status" role="status">正在加载三维场景…</p>
     <noscript><p class="load-status">请启用 JavaScript 浏览街区。</p></noscript>
@@ -48,8 +50,8 @@
         <nav class="street-nav" aria-label="街区分区">
           <svg class="nav-line" viewBox="0 0 600 18" preserveAspectRatio="none" aria-hidden="true"><path d="M1 11C120 1 198 19 306 10S472 4 598 8"/></svg>
           <button type="button" data-area="all">街区全景</button>
-          <button type="button" data-area="river" aria-current="location">沿江大道</button>
-          <button type="button" data-area="erma">二马路</button>
+          <button type="button" data-area="river">沿江大道</button>
+          <button type="button" data-area="erma" aria-current="location">二马路</button>
           <button type="button" data-area="redstar">红星路</button>
           <button type="button" data-area="fusui">福绥路</button>
         </nav>
@@ -108,11 +110,16 @@
       <div class="stage-readout">
         <div class="current-place" aria-live="polite">
           <svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>
-          <h2 id="view-title">邮政巷</h2>
-          <span class="view-context" id="view-context">巷门夜景</span>
+          <h2 id="view-title">满意楼</h2>
+          <span class="view-context" id="view-context">街口</span>
+          <span class="walk-distance" id="walk-distance" aria-live="off" hidden></span>
         </div>
         <div class="angle-switch" id="angle-switch" role="group" aria-label="当前点位机位"></div>
+        <button class="stroll-button" type="button" id="stroll" hidden><svg class="icon" aria-hidden="true"><use href="#icon-walk"/></svg><span id="stroll-label">绕行满意楼</span></button>
+        <button class="stroll-button" type="button" id="bakery-walk" hidden>走到童心吉橱窗</button>
+        <button class="stroll-button" type="button" id="redstar-walk" hidden>走红星路至太古楼</button>
       </div>
+      <div id="walk-pad" class="walk-pad" aria-label="步行摇杆，上推前进，下拉后退"><span aria-hidden="true">▲</span><i></i></div>
 
       <footer class="dock" aria-label="常用机位和查看工具">
         <button class="edge-button" type="button" id="turn" aria-pressed="false" disabled>
@@ -121,12 +128,13 @@
         </button>
         <nav class="quick-route" aria-label="常用机位">
           <svg class="route-line" viewBox="0 0 800 21" preserveAspectRatio="none" aria-hidden="true"><path d="M1 12C85 2 116 4 186 11s157-4 216-2c243 9 290 5 397-4"/></svg>
-          <button type="button" data-route="postal" aria-current="location">邮政巷</button>
-          <button type="button" data-route="manyi">满意楼</button>
+          <button type="button" data-route="manyi" aria-current="location">满意楼</button>
+          <button type="button" data-route="postal">邮政巷</button>
           <button type="button" data-route="taigu">太古楼留光</button>
           <button type="button" data-route="hotel">夷陵饭店</button>
         </nav>
         <div class="stage-tools">
+          <button type="button" id="navigation-switch" hidden>机位环视</button>
           <button type="button" id="reset" disabled><svg class="icon" aria-hidden="true"><use href="#icon-reset"/></svg>复位</button>
           <button type="button" id="fullscreen" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-fullscreen"/></svg><span id="fullscreen-label">全屏</span></button>
         </div>
@@ -149,21 +157,21 @@
         <section class="guide-mouse" aria-labelledby="guide-pointer">
           <h3 id="guide-pointer">鼠标控制</h3>
           <dl>
-            <div><dt>左键拖动</dt><dd>旋转视角</dd></div>
-            <div><dt>右键拖动</dt><dd>平移画面</dd></div>
-            <div><dt>滚动滚轮</dt><dd>放大或缩小</dd></div>
+            <div><dt>拖动画面</dt><dd>站在原地转头</dd></div>
+            <div><dt>滚动滚轮</dt><dd>向前或向后走</dd></div>
+            <div><dt>机位环视</dt><dd>绕景旋转、平移或缩放</dd></div>
           </dl>
         </section>
       </div>
       <section class="guide-touch" aria-labelledby="guide-touch-title">
         <h3 id="guide-touch-title">触屏手势</h3>
         <dl>
-          <div><dt>单指拖动</dt><dd>旋转视角</dd></div>
-          <div><dt>双指捏合</dt><dd>放大或缩小</dd></div>
-          <div><dt>双指拖动</dt><dd>平移画面</dd></div>
+          <div><dt>左侧摇杆</dt><dd>前后或横向步行</dd></div>
+          <div><dt>拖动画面</dt><dd>原地看向四周</dd></div>
+          <div><dt>机位环视</dt><dd>双指缩放或平移</dd></div>
         </dl>
       </section>
-      <p class="guide-location">从「点位直达」进入近景，点「复位」回到当前机位。</p>
+      <p class="guide-location">从满意楼可以绕行自立路和试库，也可以沿红星路经过警茶局、秋香庭院和云木咖啡，到太古楼院门。途中可暂停环顾，方向键或摇杆可接手步行。</p>
       <footer class="guide-footer">
         <button class="guide-start" id="guide-start" type="submit" value="start" autofocus>开始探索</button>
       </footer>

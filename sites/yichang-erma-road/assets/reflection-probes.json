@@ -1,0 +1,9 @@
+{
+  "junction":{"place":"manyi","origin":[-103,6.1,-23],"distance":38,"materials":["Junction street reflections","salon entrance-glass"]},
+  "terrace":{"place":"cube","origin":[-53,8.6,-8.8],"distance":23,"materials":["Test2Cube interior glass","Test2Cube photographed reflections"]},
+  "station":{"place":"station","origin":[-13.66,8.86,15.09],"distance":24,"materials":["Street glass 警茶局"]},
+  "court":{"place":"court","origin":[9.66,8.73,24.6],"distance":24,"materials":["Street glass 秋香庭院"]},
+  "yunmu":{"place":"yunmu","origin":[101.8,8.5,111.6],"distance":19,"materials":["Street glass 云木咖啡"]},
+  "cima":{"place":"cima","origin":[161.7,7.35,-35.15],"distance":18,"materials":["Street glass 慈妈大排档"]},
+  "bakery":{"place":"bakery","origin":[-94.2,6.46,-10.3],"distance":23,"materials":["Street glass 童心吉"]}
+}
